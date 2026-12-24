@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import {
-  CartesianGrid, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis,
+  CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import { PageShell, ChartFrame, DataTable, BarList, KpiCard, number, axisX, axisY, gridProps } from "@kareem/portfolio-ui";
 
@@ -15,11 +15,23 @@ export default function ModelPage({ overview, predictions }) {
   const actual = predictions[subsetKey].actual;
   const predicted = predictions[subsetKey].predicted[modelKey];
 
-  const points = useMemo(
-    () => actual.map((value, index) => ({ actual: value, predicted: Math.max(0, predicted[index]) })),
-    [actual, predicted]
-  );
-  const limit = Math.max(...actual, ...points.map((point) => point.predicted)) + 10;
+  // A calibration view rather than a raw scatter: predictions are binned and the
+  // mean true remaining life in each bin is plotted against the bin centre. A
+  // model that is right lands on the diagonal; a model that over-promises life
+  // bends above it, which is the failure mode that matters.
+  const calibration = useMemo(() => {
+    const edges = [0, 20, 40, 60, 80, 100, 120, 145];
+    return edges.slice(0, -1).map((low, index) => {
+      const high = edges[index + 1];
+      const inBin = predicted
+        .map((value, position) => ({ predicted: Math.max(0, value), actual: actual[position] }))
+        .filter((point) => point.predicted >= low && point.predicted < high);
+      const meanActual = inBin.length
+        ? inBin.reduce((sum, point) => sum + point.actual, 0) / inBin.length : null;
+      return { bin: `${low}-${high}`, centre: (low + high) / 2, meanActual, n: inBin.length };
+    }).filter((row) => row.n > 0);
+  }, [actual, predicted]);
+  const limit = Math.max(...actual, ...predicted.map((value) => Math.max(0, value))) + 10;
 
   const bandRows = model.bands.map((band) => ({
     label: band.band,
@@ -65,21 +77,22 @@ export default function ModelPage({ overview, predictions }) {
       </div>
 
       <section className="section">
-        <ChartFrame title={`Predicted against actual, ${subsetKey}`}
-                    note="The diagonal is a perfect prediction. Points below it are early (safe but wasteful); points above it are late (an engine that fails in service)."
-                    height={340}>
+        <ChartFrame title={`Calibration, ${subsetKey}`}
+                    note="Predictions binned in 20-cycle bands; the line is the mean true remaining life in each bin. On the diagonal the model is unbiased. Above it, the model promised more life than the engine had, which is the expensive direction."
+                    height={320}>
           <ResponsiveContainer width="100%" height="100%">
-            <ScatterChart margin={{ top: 6, right: 14, bottom: 6, left: 4 }}>
-              <CartesianGrid {...gridProps} vertical />
-              <XAxis {...axisX} type="number" dataKey="actual" domain={[0, limit]} name="Actual RUL"
-                     tickFormatter={(value) => `${value}`} />
-              <YAxis {...axisY} type="number" dataKey="predicted" domain={[0, limit]} name="Predicted RUL" />
+            <LineChart data={calibration} margin={{ top: 6, right: 14, bottom: 6, left: 4 }}>
+              <CartesianGrid {...gridProps} />
+              <XAxis {...axisX} type="number" dataKey="centre" domain={[0, limit]} />
+              <YAxis {...axisY} type="number" domain={[0, limit]} />
               <ReferenceLine segment={[{ x: 0, y: 0 }, { x: limit, y: limit }]} stroke="var(--muted)"
                              strokeDasharray="3 3" />
-              <Tooltip contentStyle={{ background: "var(--surface-2)", border: "1px solid var(--hairline-strong)",
-                                       fontSize: 12 }} formatter={(value, name) => [value, name]} />
-              <Scatter data={points} fill="var(--accent)" fillOpacity={0.55} />
-            </ScatterChart>
+              <Tooltip contentStyle={{ background: "var(--surface-2)", border: "1px solid var(--hairline-strong)", fontSize: 12 }}
+                       labelFormatter={(label) => `Predicted around ${label} cycles`}
+                       formatter={(value) => [`${Number(value).toFixed(1)} cycles`, "Mean actual"]} />
+              <Line type="monotone" dataKey="meanActual" stroke="var(--accent)" strokeWidth={2}
+                    dot={{ r: 3, fill: "var(--accent)" }} />
+            </LineChart>
           </ResponsiveContainer>
         </ChartFrame>
       </section>
