@@ -1,0 +1,27 @@
+/* App-specific only: the shared tokens, shell, cards, tables and bar lists come
+   from @kareem/portfolio-ui/tokens.css. */
+
+.segmented { display: inline-flex; border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm); overflow: hidden; }
+.segmented button { background: none; border: 0; padding: 8px 12px; cursor: pointer;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2);
+  border-right: 1px solid var(--hairline); }
+.segmented button:last-child { border-right: 0; }
+.segmented button[aria-pressed="true"] { background: var(--surface-2); color: var(--accent); }
+.segmented button:hover { color: var(--text); }
+
+.control-row { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: flex-end;
+  padding: var(--space-5) 0; border-bottom: 1px solid var(--hairline); margin-bottom: var(--space-5); }
+.slider { display: flex; flex-direction: column; gap: 6px; min-width: 190px; }
+.slider label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.slider input { accent-color: var(--accent); }
+.slider output { font-size: var(--text-sm); color: var(--text); font-variant-numeric: tabular-nums; }
+
+.assumption-note { border-left: 2px solid var(--accent); padding: var(--space-3) 0 var(--space-3) var(--space-4);
+  font-size: var(--text-sm); color: var(--text-2); line-height: 1.65; max-width: 70ch; margin: var(--space-4) 0; }
+.list-tight { margin: var(--space-3) 0 0; padding-left: 18px; color: var(--text-2);
+  font-size: var(--text-sm); line-height: 1.7; max-width: 74ch; }
+.list-tight li { margin-bottom: 6px; }
+.pill { display: inline-block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--hairline-strong); border-radius: 999px;
+  padding: 3px 9px; margin-left: 8px; }

@@ -1,0 +1,498 @@
+{
+ "assumptions": {
+  "c_fail": 100.0,
+  "c_plan": 12.0,
+  "c_discard": 0.35,
+  "horizon": 30
+ },
+ "subsets": {
+  "FD004": {
+   "hist_gbm": {
+    "best": {
+     "tau": 37,
+     "cost_per_engine": 14.502620967741937,
+     "replace_share": 0.23790322580645162,
+     "false_alarms": 1,
+     "missed": 8
+    },
+    "at_zero": {
+     "tau": 0,
+     "cost_per_engine": 30.806451612903224,
+     "replace_share": 0.0,
+     "false_alarms": 0,
+     "missed": 0
+    },
+    "at_125": {
+     "tau": 125,
+     "cost_per_engine": 39.54838709677419,
+     "replace_share": 0.9516129032258065,
+     "false_alarms": 58,
+     "missed": 3
+    },
+    "sensitivity": [
+     {
+      "c_fail": 24.0,
+      "ratio": 2,
+      "tau": 27,
+      "cost_per_engine": 13.374395161290321,
+      "replace_share": 0.1814516129032258
+     },
+     {
+      "c_fail": 60.0,
+      "ratio": 5,
+      "tau": 37,
+      "cost_per_engine": 14.01875,
+      "replace_share": 0.23790322580645162
+     },
+     {
+      "c_fail": 120.0,
+      "ratio": 10,
+      "tau": 47,
+      "cost_per_engine": 14.589112903225807,
+      "replace_share": 0.2903225806451613
+     },
+     {
+      "c_fail": 240.0,
+      "ratio": 20,
+      "tau": 47,
+      "cost_per_engine": 15.072983870967743,
+      "replace_share": 0.2903225806451613
+     },
+     {
+      "c_fail": 480.0,
+      "ratio": 40,
+      "tau": 61,
+      "cost_per_engine": 15.10201612903226,
+      "replace_share": 0.3387096774193548
+     }
+    ]
+   },
+   "xgboost": {
+    "best": {
+     "tau": 43,
+     "cost_per_engine": 14.253024193548388,
+     "replace_share": 0.27419354838709675,
+     "false_alarms": 1,
+     "missed": 7
+    },
+    "at_zero": {
+     "tau": 0,
+     "cost_per_engine": 30.806451612903224,
+     "replace_share": 0.0,
+     "false_alarms": 0,
+     "missed": 0
+    },
+    "at_125": {
+     "tau": 125,
+     "cost_per_engine": 39.9266129032258,
+     "replace_share": 0.9596774193548387,
+     "false_alarms": 58,
+     "missed": 1
+    },
+    "sensitivity": [
+     {
+      "c_fail": 24.0,
+      "ratio": 2,
+      "tau": 23,
+      "cost_per_engine": 13.440927419354841,
+      "replace_share": 0.16532258064516128
+     },
+     {
+      "c_fail": 60.0,
+      "ratio": 5,
+      "tau": 43,
+      "cost_per_engine": 14.091733870967742,
+      "replace_share": 0.27419354838709675
+     },
+     {
+      "c_fail": 120.0,
+      "ratio": 10,
+      "tau": 43,
+      "cost_per_engine": 14.33366935483871,
+      "replace_share": 0.27419354838709675
+     },
+     {
+      "c_fail": 240.0,
+      "ratio": 20,
+      "tau": 43,
+      "cost_per_engine": 14.817540322580646,
+      "replace_share": 0.27419354838709675
+     },
+     {
+      "c_fail": 480.0,
+      "ratio": 40,
+      "tau": 59,
+      "cost_per_engine": 14.88608870967742,
+      "replace_share": 0.33064516129032256
+     }
+    ]
+   }
+  },
+  "FD001": {
+   "hist_gbm": {
+    "best": {
+     "tau": 39,
+     "cost_per_engine": 13.683499999999999,
+     "replace_share": 0.26,
+     "false_alarms": 0,
+     "missed": 2
+    },
+    "at_zero": {
+     "tau": 0,
+     "cost_per_engine": 34.0,
+     "replace_share": 0.0,
+     "false_alarms": 0,
+     "missed": 0
+    },
+    "at_125": {
+     "tau": 125,
+     "cost_per_engine": 38.0295,
+     "replace_share": 0.99,
+     "false_alarms": 11,
+     "missed": 1
+    },
+    "sensitivity": [
+     {
+      "c_fail": 24.0,
+      "ratio": 2,
+      "tau": 39,
+      "cost_per_engine": 13.683499999999999,
+      "replace_share": 0.26
+     },
+     {
+      "c_fail": 60.0,
+      "ratio": 5,
+      "tau": 39,
+      "cost_per_engine": 13.683499999999999,
+      "replace_share": 0.26
+     },
+     {
+      "c_fail": 120.0,
+      "ratio": 10,
+      "tau": 39,
+      "cost_per_engine": 13.683499999999999,
+      "replace_share": 0.26
+     },
+     {
+      "c_fail": 240.0,
+      "ratio": 20,
+      "tau": 39,
+      "cost_per_engine": 13.683499999999999,
+      "replace_share": 0.26
+     },
+     {
+      "c_fail": 480.0,
+      "ratio": 40,
+      "tau": 39,
+      "cost_per_engine": 13.683499999999999,
+      "replace_share": 0.26
+     }
+    ]
+   },
+   "xgboost": {
+    "best": {
+     "tau": 37,
+     "cost_per_engine": 13.848000000000003,
+     "replace_share": 0.27,
+     "false_alarms": 2,
+     "missed": 2
+    },
+    "at_zero": {
+     "tau": 0,
+     "cost_per_engine": 34.0,
+     "replace_share": 0.0,
+     "false_alarms": 0,
+     "missed": 0
+    },
+    "at_125": {
+     "tau": 125,
+     "cost_per_engine": 37.616499999999995,
+     "replace_share": 0.98,
+     "false_alarms": 11,
+     "missed": 2
+    },
+    "sensitivity": [
+     {
+      "c_fail": 24.0,
+      "ratio": 2,
+      "tau": 28,
+      "cost_per_engine": 13.7245,
+      "replace_share": 0.19
+     },
+     {
+      "c_fail": 60.0,
+      "ratio": 5,
+      "tau": 37,
+      "cost_per_engine": 13.848000000000003,
+      "replace_share": 0.27
+     },
+     {
+      "c_fail": 120.0,
+      "ratio": 10,
+      "tau": 37,
+      "cost_per_engine": 13.848000000000003,
+      "replace_share": 0.27
+     },
+     {
+      "c_fail": 240.0,
+      "ratio": 20,
+      "tau": 37,
+      "cost_per_engine": 13.848000000000003,
+      "replace_share": 0.27
+     },
+     {
+      "c_fail": 480.0,
+      "ratio": 40,
+      "tau": 37,
+      "cost_per_engine": 13.848000000000003,
+      "replace_share": 0.27
+     }
+    ]
+   }
+  },
+  "FD002": {
+   "hist_gbm": {
+    "best": {
+     "tau": 36,
+     "cost_per_engine": 14.06196911196911,
+     "replace_share": 0.2548262548262548,
+     "false_alarms": 3,
+     "missed": 5
+    },
+    "at_zero": {
+     "tau": 0,
+     "cost_per_engine": 32.72586872586873,
+     "replace_share": 0.0,
+     "false_alarms": 0,
+     "missed": 0
+    },
+    "at_125": {
+     "tau": 125,
+     "cost_per_engine": 39.798648648648644,
+     "replace_share": 0.9884169884169884,
+     "false_alarms": 54,
+     "missed": 0
+    },
+    "sensitivity": [
+     {
+      "c_fail": 24.0,
+      "ratio": 2,
+      "tau": 26,
+      "cost_per_engine": 13.190733590733592,
+      "replace_share": 0.22393822393822393
+     },
+     {
+      "c_fail": 60.0,
+      "ratio": 5,
+      "tau": 29,
+      "cost_per_engine": 13.650579150579151,
+      "replace_share": 0.23166023166023167
+     },
+     {
+      "c_fail": 120.0,
+      "ratio": 10,
+      "tau": 42,
+      "cost_per_engine": 14.180501930501931,
+      "replace_share": 0.28185328185328185
+     },
+     {
+      "c_fail": 240.0,
+      "ratio": 20,
+      "tau": 42,
+      "cost_per_engine": 14.643822393822393,
+      "replace_share": 0.28185328185328185
+     },
+     {
+      "c_fail": 480.0,
+      "ratio": 40,
+      "tau": 54,
+      "cost_per_engine": 14.64864864864865,
+      "replace_share": 0.33204633204633205
+     }
+    ]
+   },
+   "xgboost": {
+    "best": {
+     "tau": 46,
+     "cost_per_engine": 14.017567567567568,
+     "replace_share": 0.2972972972972973,
+     "false_alarms": 6,
+     "missed": 10
+    },
+    "at_zero": {
+     "tau": 0,
+     "cost_per_engine": 31.73629343629344,
+     "replace_share": 0.011583011583011582,
+     "false_alarms": 3,
+     "missed": 0
+    },
+    "at_125": {
+     "tau": 125,
+     "cost_per_engine": 40.02432432432432,
+     "replace_share": 0.9922779922779923,
+     "false_alarms": 55,
+     "missed": 0
+    },
+    "sensitivity": [
+     {
+      "c_fail": 24.0,
+      "ratio": 2,
+      "tau": 28,
+      "cost_per_engine": 13.230888030888032,
+      "replace_share": 0.23166023166023167
+     },
+     {
+      "c_fail": 60.0,
+      "ratio": 5,
+      "tau": 28,
+      "cost_per_engine": 13.647876447876449,
+      "replace_share": 0.23166023166023167
+     },
+     {
+      "c_fail": 120.0,
+      "ratio": 10,
+      "tau": 46,
+      "cost_per_engine": 14.017567567567568,
+      "replace_share": 0.2972972972972973
+     },
+     {
+      "c_fail": 240.0,
+      "ratio": 20,
+      "tau": 46,
+      "cost_per_engine": 14.017567567567568,
+      "replace_share": 0.2972972972972973
+     },
+     {
+      "c_fail": 480.0,
+      "ratio": 40,
+      "tau": 46,
+      "cost_per_engine": 14.017567567567568,
+      "replace_share": 0.2972972972972973
+     }
+    ]
+   }
+  },
+  "FD003": {
+   "hist_gbm": {
+    "best": {
+     "tau": 30,
+     "cost_per_engine": 14.045499999999999,
+     "replace_share": 0.2,
+     "false_alarms": 1,
+     "missed": 1
+    },
+    "at_zero": {
+     "tau": 0,
+     "cost_per_engine": 29.6,
+     "replace_share": 0.0,
+     "false_alarms": 0,
+     "missed": 0
+    },
+    "at_125": {
+     "tau": 125,
+     "cost_per_engine": 37.4485,
+     "replace_share": 0.98,
+     "false_alarms": 13,
+     "missed": 0
+    },
+    "sensitivity": [
+     {
+      "c_fail": 24.0,
+      "ratio": 2,
+      "tau": 30,
+      "cost_per_engine": 13.285499999999999,
+      "replace_share": 0.2
+     },
+     {
+      "c_fail": 60.0,
+      "ratio": 5,
+      "tau": 30,
+      "cost_per_engine": 13.6455,
+      "replace_share": 0.2
+     },
+     {
+      "c_fail": 120.0,
+      "ratio": 10,
+      "tau": 30,
+      "cost_per_engine": 14.245499999999998,
+      "replace_share": 0.2
+     },
+     {
+      "c_fail": 240.0,
+      "ratio": 20,
+      "tau": 51,
+      "cost_per_engine": 14.428999999999998,
+      "replace_share": 0.28
+     },
+     {
+      "c_fail": 480.0,
+      "ratio": 40,
+      "tau": 51,
+      "cost_per_engine": 14.428999999999998,
+      "replace_share": 0.28
+     }
+    ]
+   },
+   "xgboost": {
+    "best": {
+     "tau": 38,
+     "cost_per_engine": 14.168,
+     "replace_share": 0.21,
+     "false_alarms": 0,
+     "missed": 1
+    },
+    "at_zero": {
+     "tau": 0,
+     "cost_per_engine": 29.6,
+     "replace_share": 0.0,
+     "false_alarms": 0,
+     "missed": 0
+    },
+    "at_125": {
+     "tau": 125,
+     "cost_per_engine": 37.9525,
+     "replace_share": 0.99,
+     "false_alarms": 15,
+     "missed": 1
+    },
+    "sensitivity": [
+     {
+      "c_fail": 24.0,
+      "ratio": 2,
+      "tau": 30,
+      "cost_per_engine": 13.328499999999998,
+      "replace_share": 0.19
+     },
+     {
+      "c_fail": 60.0,
+      "ratio": 5,
+      "tau": 38,
+      "cost_per_engine": 13.767999999999999,
+      "replace_share": 0.21
+     },
+     {
+      "c_fail": 120.0,
+      "ratio": 10,
+      "tau": 38,
+      "cost_per_engine": 14.367999999999997,
+      "replace_share": 0.21
+     },
+     {
+      "c_fail": 240.0,
+      "ratio": 20,
+      "tau": 51,
+      "cost_per_engine": 14.572499999999998,
+      "replace_share": 0.29
+     },
+     {
+      "c_fail": 480.0,
+      "ratio": 40,
+      "tau": 51,
+      "cost_per_engine": 14.572499999999998,
+      "replace_share": 0.29
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+# raw data is downloaded and verified, never committed
+data/raw/
+# processed parquet is derived from the raw files by ingest/load.py
+data/processed/
+__pycache__/
+*.pyc
+.pytest_cache/
+web/node_modules/
+web/dist/
