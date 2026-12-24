@@ -92,9 +92,16 @@ same commands.
 ## What is tested
 
 `pytest` covers the parts that would silently produce a wrong number: the NASA score's asymmetry, the
-cost policy's accounting (a false alarm pays the discarded life, a miss pays the failure), that
-features at a cycle never look forward, and that the browser's default cost curve agrees with the
-Python one to the cent.
+cost policy's accounting (a false alarm pays the discarded life, a miss pays the failure), that the
+best threshold really is the minimum of the curve, that constant sensors are dropped, and that features
+at a cycle never look forward.
+
+The causality test is the one worth reading. It builds the same engine twice, once with its full
+trajectory and once truncated at cycle 60, and asserts the feature row at cycle 60 is identical. It
+failed the first time, and the failure was real: sensor standardisation used statistics from the whole
+trajectory, so every feature carried a little information about the future. The fix is that scaling now
+takes a reference frame, and the test passes because the property holds rather than because the
+assertion was relaxed. A leak like that does not show up in a score, which is why it is a test.
 
 ## Layout
 
