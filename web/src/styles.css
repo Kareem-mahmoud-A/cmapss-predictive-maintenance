@@ -25,3 +25,9 @@
 .pill { display: inline-block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--accent); border: 1px solid var(--hairline-strong); border-radius: 999px;
   padding: 3px 9px; margin-left: 8px; }
+
+/* Four KPIs: two rows of two below the wide breakpoint, rather than three and a
+   stranded fourth. The shared package assumes six metrics. */
+@media (max-width: 1400px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
