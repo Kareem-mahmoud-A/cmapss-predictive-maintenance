@@ -1,0 +1,689 @@
+{
+ "meta": {
+  "title": "Remaining useful life on NASA C-MAPSS",
+  "source": "NASA PCoE turbofan degradation simulation (C-MAPSS)",
+  "doi": "10.5281/zenodo.15346860",
+  "licence": "CC BY 4.0",
+  "citation": "A. Saxena and K. Goebel (2008), Turbofan Engine Degradation Simulation Data Set, NASA Prognostics Data Repository",
+  "generatedFrom": "analysis/results/experiments.json, protocol.json, decision.json",
+  "window": 30,
+  "cap": 125
+ },
+ "subsets": {
+  "FD004": {
+   "name": "FD004",
+   "description": "Six operating conditions, two fault modes. The hardest, and the closest to a real fleet.",
+   "regimes": 6,
+   "cap": 125,
+   "trainUnits": 249,
+   "testUnits": 248,
+   "trainRows": 61249,
+   "droppedSensors": [],
+   "featureCount": 63,
+   "window": 30,
+   "best": "xgboost",
+   "models": [
+    {
+     "name": "mean",
+     "validationRmse": 55.29,
+     "rmse": 54.9,
+     "nasa": 189682.8,
+     "mae": 46.75,
+     "bias": 6.43,
+     "lateShare": 54.4,
+     "worstLate": 87.0,
+     "worstEarly": -102.0,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 49,
+       "rmse": 79.44423656392651,
+       "bias": 79.27090588067911
+      },
+      {
+       "band": "25-50",
+       "n": 30,
+       "rmse": 56.3714440428034,
+       "bias": 56.05185826163149
+      },
+      {
+       "band": "50-100",
+       "n": 67,
+       "rmse": 20.215113748873794,
+       "bias": 14.806087117352877
+      },
+      {
+       "band": "100-200",
+       "n": 102,
+       "rmse": 55.62108777713708,
+       "bias": -48.65206330699597
+      }
+     ]
+    },
+    {
+     "name": "ridge",
+     "validationRmse": 32.63,
+     "rmse": 32.24,
+     "nasa": 9686.5,
+     "mae": 25.36,
+     "bias": -5.02,
+     "lateShare": 50.8,
+     "worstLate": 59.8,
+     "worstEarly": -93.0,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 49,
+       "rmse": 20.28578375214123,
+       "bias": 11.834375517755811
+      },
+      {
+       "band": "25-50",
+       "n": 30,
+       "rmse": 28.45876081217767,
+       "bias": 22.42685497703654
+      },
+      {
+       "band": "50-100",
+       "n": 67,
+       "rmse": 22.0656323168796,
+       "bias": 12.61596984042314
+      },
+      {
+       "band": "100-200",
+       "n": 102,
+       "rmse": 42.093718825055525,
+       "bias": -32.77540695944578
+      }
+     ]
+    },
+    {
+     "name": "hist_gbm",
+     "validationRmse": 29.48,
+     "rmse": 28.73,
+     "nasa": 6585.8,
+     "mae": 20.91,
+     "bias": -7.27,
+     "lateShare": 48.8,
+     "worstLate": 57.0,
+     "worstEarly": -83.5,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 49,
+       "rmse": 7.534892766762664,
+       "bias": 4.1837821040250835
+      },
+      {
+       "band": "25-50",
+       "n": 30,
+       "rmse": 18.585689447002114,
+       "bias": 8.038215421414106
+      },
+      {
+       "band": "50-100",
+       "n": 67,
+       "rmse": 22.591100058139133,
+       "bias": 11.656029591353917
+      },
+      {
+       "band": "100-200",
+       "n": 102,
+       "rmse": 39.27224348727398,
+       "bias": -29.698994689982847
+      }
+     ]
+    },
+    {
+     "name": "xgboost",
+     "validationRmse": 29.44,
+     "rmse": 28.68,
+     "nasa": 6947.1,
+     "mae": 20.78,
+     "bias": -7.59,
+     "lateShare": 47.2,
+     "worstLate": 56.9,
+     "worstEarly": -90.3,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 49,
+       "rmse": 7.868630508326748,
+       "bias": 3.985735372621186
+      },
+      {
+       "band": "25-50",
+       "n": 30,
+       "rmse": 18.71498085565925,
+       "bias": 7.504972076416015
+      },
+      {
+       "band": "50-100",
+       "n": 67,
+       "rmse": 22.092143166249702,
+       "bias": 11.228269491622697
+      },
+      {
+       "band": "100-200",
+       "n": 102,
+       "rmse": 39.32867772742379,
+       "bias": -29.94342415005553
+      }
+     ]
+    }
+   ]
+  },
+  "FD001": {
+   "name": "FD001",
+   "description": "One operating condition, one fault mode. The easiest of the four and the one most papers quote.",
+   "regimes": 1,
+   "cap": 125,
+   "trainUnits": 100,
+   "testUnits": 100,
+   "trainRows": 20631,
+   "droppedSensors": [
+    "s1",
+    "s5",
+    "s10",
+    "s16",
+    "s18",
+    "s19"
+   ],
+   "featureCount": 45,
+   "window": 30,
+   "best": "hist_gbm",
+   "models": [
+    {
+     "name": "mean",
+     "validationRmse": 50.88,
+     "rmse": 43.07,
+     "nasa": 33629.2,
+     "mae": 35.9,
+     "bias": 11.31,
+     "lateShare": 50.0,
+     "worstLate": 79.8,
+     "worstEarly": -58.2,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 19,
+       "rmse": 72.49152670530066,
+       "bias": 72.3029702364097
+      },
+      {
+       "band": "25-50",
+       "n": 11,
+       "rmse": 53.631947567069545,
+       "bias": 53.10201329861065
+      },
+      {
+       "band": "50-100",
+       "n": 36,
+       "rmse": 18.27914127362049,
+       "bias": 8.329286025883379
+      },
+      {
+       "band": "100-200",
+       "n": 34,
+       "rmse": 35.13115409803755,
+       "bias": -33.14130220941074
+      }
+     ]
+    },
+    {
+     "name": "ridge",
+     "validationRmse": 26.23,
+     "rmse": 18.48,
+     "nasa": 615.3,
+     "mae": 15.08,
+     "bias": 2.69,
+     "lateShare": 61.0,
+     "worstLate": 46.3,
+     "worstEarly": -52.2,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 19,
+       "rmse": 17.91636683719625,
+       "bias": 5.3129132581730145
+      },
+      {
+       "band": "25-50",
+       "n": 11,
+       "rmse": 18.20980842024409,
+       "bias": 16.846820026307356
+      },
+      {
+       "band": "50-100",
+       "n": 36,
+       "rmse": 17.292769990654982,
+       "bias": 10.510872484279437
+      },
+      {
+       "band": "100-200",
+       "n": 34,
+       "rmse": 20.039867514672093,
+       "bias": -11.622832790010417
+      }
+     ]
+    },
+    {
+     "name": "hist_gbm",
+     "validationRmse": 18.62,
+     "rmse": 16.59,
+     "nasa": 484.9,
+     "mae": 12.45,
+     "bias": 1.55,
+     "lateShare": 61.0,
+     "worstLate": 45.0,
+     "worstEarly": -38.4,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 19,
+       "rmse": 4.232246983270461,
+       "bias": 1.0998462099288366
+      },
+      {
+       "band": "25-50",
+       "n": 11,
+       "rmse": 9.269938026152229,
+       "bias": 4.7401706134619355
+      },
+      {
+       "band": "50-100",
+       "n": 36,
+       "rmse": 20.19125213340912,
+       "bias": 12.176141795428869
+      },
+      {
+       "band": "100-200",
+       "n": 34,
+       "rmse": 18.443585937175744,
+       "bias": -10.49201944764781
+      }
+     ]
+    },
+    {
+     "name": "xgboost",
+     "validationRmse": 17.62,
+     "rmse": 17.31,
+     "nasa": 553.5,
+     "mae": 13.03,
+     "bias": 1.01,
+     "lateShare": 55.0,
+     "worstLate": 45.9,
+     "worstEarly": -41.0,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 19,
+       "rmse": 3.952141241552393,
+       "bias": -0.2188143479196649
+      },
+      {
+       "band": "25-50",
+       "n": 11,
+       "rmse": 8.743770829534078,
+       "bias": 2.9802417755126953
+      },
+      {
+       "band": "50-100",
+       "n": 36,
+       "rmse": 21.340551155266983,
+       "bias": 12.179912461174858
+      },
+      {
+       "band": "100-200",
+       "n": 34,
+       "rmse": 19.114275229778464,
+       "bias": -10.77658888872932
+      }
+     ]
+    }
+   ]
+  },
+  "FD002": {
+   "name": "FD002",
+   "description": "Six operating conditions, one fault mode. The regime change is the difficulty.",
+   "regimes": 6,
+   "cap": 125,
+   "trainUnits": 260,
+   "testUnits": 259,
+   "trainRows": 53759,
+   "droppedSensors": [],
+   "featureCount": 63,
+   "window": 30,
+   "best": "hist_gbm",
+   "models": [
+    {
+     "name": "mean",
+     "validationRmse": 47.6,
+     "rmse": 54.08,
+     "nasa": 153229.3,
+     "mae": 45.64,
+     "bias": 5.73,
+     "lateShare": 55.2,
+     "worstLate": 80.9,
+     "worstEarly": -107.1,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 58,
+       "rmse": 74.62480265191925,
+       "bias": 74.48231956028533
+      },
+      {
+       "band": "25-50",
+       "n": 29,
+       "rmse": 48.326117509946016,
+       "bias": 47.91335404304394
+      },
+      {
+       "band": "50-100",
+       "n": 79,
+       "rmse": 17.755322173803837,
+       "bias": 9.90069581519585
+      },
+      {
+       "band": "100-200",
+       "n": 93,
+       "rmse": 60.63651245477777,
+       "bias": -53.8500868171711
+      }
+     ]
+    },
+    {
+     "name": "ridge",
+     "validationRmse": 23.6,
+     "rmse": 31.43,
+     "nasa": 17556.7,
+     "mae": 22.97,
+     "bias": -6.14,
+     "lateShare": 51.4,
+     "worstLate": 52.5,
+     "worstEarly": -108.8,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 58,
+       "rmse": 15.431570347503792,
+       "bias": 5.192711800781507
+      },
+      {
+       "band": "25-50",
+       "n": 29,
+       "rmse": 21.549368435052354,
+       "bias": 16.89019243256918
+      },
+      {
+       "band": "50-100",
+       "n": 79,
+       "rmse": 20.655966088401332,
+       "bias": 9.841490139345552
+      },
+      {
+       "band": "100-200",
+       "n": 93,
+       "rmse": 45.77503035369234,
+       "bias": -33.96688918090382
+      }
+     ]
+    },
+    {
+     "name": "hist_gbm",
+     "validationRmse": 21.61,
+     "rmse": 29.17,
+     "nasa": 22446.1,
+     "mae": 19.45,
+     "bias": -9.19,
+     "lateShare": 39.8,
+     "worstLate": 49.0,
+     "worstEarly": -119.8,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 58,
+       "rmse": 5.383380440194559,
+       "bias": 0.8494154091391676
+      },
+      {
+       "band": "25-50",
+       "n": 29,
+       "rmse": 14.292859816055808,
+       "bias": 5.209466641301493
+      },
+      {
+       "band": "50-100",
+       "n": 79,
+       "rmse": 20.270468088343893,
+       "bias": 5.198060879250561
+      },
+      {
+       "band": "100-200",
+       "n": 93,
+       "rmse": 44.0345026056521,
+       "bias": -32.17408267013507
+      }
+     ]
+    },
+    {
+     "name": "xgboost",
+     "validationRmse": 21.13,
+     "rmse": 29.32,
+     "nasa": 28008.5,
+     "mae": 19.37,
+     "bias": -9.6,
+     "lateShare": 42.9,
+     "worstLate": 46.9,
+     "worstEarly": -125.2,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 58,
+       "rmse": 6.010098211251036,
+       "bias": 0.8152502292189104
+      },
+      {
+       "band": "25-50",
+       "n": 29,
+       "rmse": 13.611448505486518,
+       "bias": 4.23202475186052
+      },
+      {
+       "band": "50-100",
+       "n": 79,
+       "rmse": 18.754025855302405,
+       "bias": 5.206804927391342
+      },
+      {
+       "band": "100-200",
+       "n": 93,
+       "rmse": 44.89314700789116,
+       "bias": -32.976915503060944
+      }
+     ]
+    }
+   ]
+  },
+  "FD003": {
+   "name": "FD003",
+   "description": "One operating condition, two fault modes. Same regimes, two ways to fail.",
+   "regimes": 1,
+   "cap": 125,
+   "trainUnits": 100,
+   "testUnits": 100,
+   "trainRows": 24720,
+   "droppedSensors": [
+    "s1",
+    "s5",
+    "s16",
+    "s18",
+    "s19"
+   ],
+   "featureCount": 48,
+   "window": 30,
+   "best": "xgboost",
+   "models": [
+    {
+     "name": "mean",
+     "validationRmse": 59.41,
+     "rmse": 45.07,
+     "nasa": 57949.6,
+     "mae": 38.0,
+     "bias": 17.82,
+     "lateShare": 65.0,
+     "worstLate": 87.1,
+     "worstEarly": -51.9,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 15,
+       "rmse": 80.36304430040758,
+       "bias": 80.20987055016181
+      },
+      {
+       "band": "25-50",
+       "n": 14,
+       "rmse": 57.56007277212697,
+       "bias": 57.000346740638015
+      },
+      {
+       "band": "50-100",
+       "n": 38,
+       "rmse": 25.24989446735055,
+       "bias": 20.485309146653048
+      },
+      {
+       "band": "100-200",
+       "n": 33,
+       "rmse": 32.864135448706186,
+       "bias": -30.220432480141216
+      }
+     ]
+    },
+    {
+     "name": "ridge",
+     "validationRmse": 30.42,
+     "rmse": 20.97,
+     "nasa": 990.1,
+     "mae": 17.43,
+     "bias": 4.98,
+     "lateShare": 59.0,
+     "worstLate": 50.3,
+     "worstEarly": -48.4,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 15,
+       "rmse": 17.694448288689898,
+       "bias": 0.18528985655231905
+      },
+      {
+       "band": "25-50",
+       "n": 14,
+       "rmse": 22.65242526422719,
+       "bias": 16.708143379767964
+      },
+      {
+       "band": "50-100",
+       "n": 38,
+       "rmse": 21.562498467577047,
+       "bias": 15.333748366815756
+      },
+      {
+       "band": "100-200",
+       "n": 33,
+       "rmse": 20.918062324026376,
+       "bias": -9.7465015585688
+      }
+     ]
+    },
+    {
+     "name": "hist_gbm",
+     "validationRmse": 28.11,
+     "rmse": 17.92,
+     "nasa": 1198.8,
+     "mae": 13.16,
+     "bias": 3.21,
+     "lateShare": 56.0,
+     "worstLate": 65.0,
+     "worstEarly": -40.4,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 15,
+       "rmse": 3.2173566356244785,
+       "bias": 1.393315359295942
+      },
+      {
+       "band": "25-50",
+       "n": 14,
+       "rmse": 13.588161941411176,
+       "bias": 6.500663990299053
+      },
+      {
+       "band": "50-100",
+       "n": 38,
+       "rmse": 22.313358239298886,
+       "bias": 12.638546977806183
+      },
+      {
+       "band": "100-200",
+       "n": 33,
+       "rmse": 17.794922954332193,
+       "bias": -8.220081625112043
+      }
+     ]
+    },
+    {
+     "name": "xgboost",
+     "validationRmse": 27.7,
+     "rmse": 17.45,
+     "nasa": 1099.8,
+     "mae": 12.91,
+     "bias": 2.83,
+     "lateShare": 60.0,
+     "worstLate": 64.3,
+     "worstEarly": -38.8,
+     "bands": [
+      {
+       "band": "0-25",
+       "n": 15,
+       "rmse": 4.922615984607407,
+       "bias": 1.8067527770996095
+      },
+      {
+       "band": "25-50",
+       "n": 14,
+       "rmse": 11.966078094999121,
+       "bias": 4.648379870823452
+      },
+      {
+       "band": "50-100",
+       "n": 38,
+       "rmse": 21.517877271115516,
+       "bias": 12.473396602429842
+      },
+      {
+       "band": "100-200",
+       "n": 33,
+       "rmse": 17.83798224318555,
+       "bias": -8.57837607643821
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "headline": {
+  "fd001Rmse": 16.59,
+  "fd001Nasa": 484.9,
+  "fd002Rmse": 29.17,
+  "fd004Rmse": 28.68,
+  "leakFd001Row": 9.35,
+  "leakFd001Grouped": 18.62,
+  "leakFd002Row": 13.26,
+  "leakFd002Grouped": 21.61
+ }
+}
